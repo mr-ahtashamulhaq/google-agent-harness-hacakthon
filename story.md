@@ -10,3 +10,4 @@
 - The laptop can support development and smaller tests. Full dev-set evaluation requires more Docker memory than the laptop has, so cloud compute is under consideration.
 - Agreed to start with a small set of tasks, establish a baseline, improve it, and expand coverage only after achieving good results on the current set.
 - Initialized the project documentation in the existing GitHub repository.
+- Added the official Compute Engine MCP endpoint to Codex for potential cloud evaluation. Automatic OAuth registration is unsupported by Google; authentication and project access are still pending. No cloud resources have been created.
