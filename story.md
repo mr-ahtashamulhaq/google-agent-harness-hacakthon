@@ -50,3 +50,11 @@
 - Vendored the official Google PLE Pi starter at pinned commit `40357c967e22240509792623c54ffd4a61e044d3` into the repository root, preserving its Apache 2.0 license, harness code, submission manifest and dependency lockfiles. Included upstream LF checkout settings and documented provenance in the README.
 - Confirmed the upstream file hashes before the README documentation adjustment, Python syntax, and the pinned Pi 1.1.0 package-lock version. The original model declaration remains in place for the upcoming Hydrogen configuration step.
 - Local work is limited to source development and lightweight validation. Cloud dependencies, PLE task data, real model configuration and baseline runs are later steps; no Daytona sandbox or model call was used for this milestone.
+
+## Step 2 — Persistent Daytona development environment
+
+- Provisioned the persistent `ple-dev` Daytona sandbox in `us-east-ash-1` with a fixed 4 cores/8 vCPUs, 32 GiB RAM and 100 GiB disk. Docker 28.5.2 and Compose 2.40.3 are available from the `docker:28-dind` base image.
+- Installed Python 3.12.16, uv 0.7.22 and Harbor 0.20.0 with websockets. Cloned the official PLE revision `40357c967e22240509792623c54ffd4a61e044d3` at `/workspace/ple`, resolved its dependency lock locally, and verified the evaluator and kit entry points load.
+- Cloned the project at `/workspace/harness` (commit `51be4ac`) and built its Pi submission image using the official kit. Build succeeded in 18 seconds (139 MiB bundle). No smoke or benchmark tasks ran.
+- Verified the installed evaluator, dependency environment and built Docker image persisted through a stop/start cycle. Left the sandbox stopped with a 45-minute automatic stop policy for setup sessions; adjust the policy when longer evaluations are authorized. The last reported free balance was $99.72, before any delayed metering. Persistent storage can consume credits while stopped.
+- Gemini API settings, dataset access and actual benchmark tests remain for later steps. No model calls were made.
