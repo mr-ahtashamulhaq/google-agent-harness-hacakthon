@@ -34,3 +34,13 @@
 - Compute credits are separate from Gemini API quota and judge costs. Prioritize validating the remote environment with model-free checks before spending any model calls.
 - Installed and checksum-verified the official Daytona Windows CLI v2.18.0, and registered Daytona's official hosted MCP endpoint in Codex. OAuth authorization is pending; no sandbox or model call has run. PLE compatibility must still be demonstrated on an authenticated x86 sandbox.
 - Daytona MCP OAuth sign-in succeeded and Codex reports the connection as enabled and authenticated. The current session has not loaded the new server's tools. CLI device authorization is pending for an immediate runtime test; PLE compatibility is not yet verified.
+
+## Daytona compatibility validation
+
+- Authenticated the Daytona CLI. The account granted $100 in verified-email credits (the actual balance, versus the advertised $200); automatic top-up is disabled. Account limits permit 32 GiB RAM per sandbox.
+- Created a temporary x86_64 Linux sandbox using the official `docker:28-dind` image, 4 guaranteed CPU cores, 32 GiB RAM, 100 GiB requested disk and a 45-minute automatic deletion limit. Docker 28, Compose 2.40.3, container execution, `uv`, Python and Harbor 0.20.0 all worked.
+- Cloned official PLE at `40357c967e22240509792623c54ffd4a61e044d3`. The evaluator and kit CLI loaded successfully. `kit build` built the unchanged official Pi sample in 17 seconds (139 MiB bundle).
+- Ran `kit check` on a temporary protocol-only harness using a local dummy model endpoint: model egress, WebSocket listener, file-write smoke task and task MCP tests all passed. Zero external model calls.
+- Ran the official `eval/run.py` with one explicitly synthetic Harbor checks task in a temporary worktree. The first trial completed with no infrastructure errors but scored zero because the synthetic verifier read the wrong artifact path; Harbor restores artifacts to their original paths. Corrected the fixture, reran, and received reward 1.0, status `ok`, complete evaluation, and a captured `HELLO` artifact. This is an infrastructure compatibility result, not a real PLE benchmark score.
+- Confirmed Daytona is viable for development and checks-task evaluation. Actual gated PLE tasks, large rubric-world images, and model/judge API connectivity are still untested. No Gemini credits were used.
+- Deleted the temporary sandbox and imported image after roughly nine minutes of use; verified no sandboxes are running. The reported remaining free-credit balance was $99.83.
