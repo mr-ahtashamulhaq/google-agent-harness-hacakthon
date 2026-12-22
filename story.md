@@ -58,3 +58,8 @@
 - Cloned the project at `/workspace/harness` (commit `51be4ac`) and built its Pi submission image using the official kit. Build succeeded in 18 seconds (139 MiB bundle). No smoke or benchmark tasks ran.
 - Verified the installed evaluator, dependency environment and built Docker image persisted through a stop/start cycle. Left the sandbox stopped with a 45-minute automatic stop policy for setup sessions; adjust the policy when longer evaluations are authorized. The last reported free balance was $99.72, before any delayed metering. Persistent storage can consume credits while stopped.
 - Gemini API settings, dataset access and actual benchmark tests remain for later steps. No model calls were made.
+
+## Step 3 — Gemini Hydrogen configuration
+
+- Configured the local-development model as `gemini/gemini-4-hydrogen` using PLE's native Gemini provider. Added explicit Hydrogen model limits for Pi 1.1.0 (1,048,576 context tokens, 65,536 output tokens, text and image inputs), omitting the unsupported legacy reasoning-budget flag. The sponsored model declaration will be used for the final entry.
+- Attached the user's existing Daytona `GEMINI_API_KEY` secret to `ple-dev`. A direct HTTPS model metadata request returned HTTP 200 for `models/gemini-4-hydrogen` and confirmed generation support without generating tokens. No key value was retrieved, printed, or committed. The evaluator's containerized connectivity check remains pending.

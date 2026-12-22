@@ -74,6 +74,13 @@ COMPAT = {
 }
 # A model pi's catalog does not know gets these limits; tune them for yours.
 UNKNOWN_MODEL = {"input": ["text"], "contextWindow": 128000, "maxTokens": 16384}
+# Pi 1.1.0 predates Hydrogen. Its native Gemini API route accepts thinking
+# levels, but not the legacy token budget Pi sends when reasoning is enabled.
+HYDROGEN_MODEL = {
+    "input": ["text", "image"],
+    "contextWindow": 1048576,
+    "maxTokens": 65536,
+}
 NOTE = (
     "You are working on an engineering task. Your tools act on the task's Linux"
     " container, whose working directory is {workdir}; it has no internet"
@@ -183,7 +190,10 @@ def configure(
   models = agent_dir / "models.json"
   # `pi --list-models` reads the provider here
   models.write_text(json.dumps({"providers": {name: config}}))
-  if not in_catalog(name, model, env):
+  if name == "google" and model == "gemini-4-hydrogen":
+    config["models"] = [{"id": model, "name": model, **HYDROGEN_MODEL}]
+    models.write_text(json.dumps({"providers": {name: config}}))
+  elif not in_catalog(name, model, env):
     config["models"] = [{"id": model, "name": model, **UNKNOWN_MODEL}]
     models.write_text(json.dumps({"providers": {name: config}}))
   (agent_dir / "settings.json").write_text(json.dumps(SETTINGS))

@@ -1,11 +1,10 @@
-# pi-opus: Pi Coding Agent on Claude Opus 5.5
+# Pi Coding Agent on Gemini 4 Hydrogen
 
-Vendored from the [official PLE Pi sample at commit 40357c9](https://github.com/google-research/ple/tree/40357c967e22240509792623c54ffd4a61e044d3/sample_submissions/pi-opus). The baseline code and model declaration match upstream. Our development model will be configured in a separate milestone.
+Vendored from the [official PLE Pi sample at commit 40357c9](https://github.com/google-research/ple/tree/40357c967e22240509792623c54ffd4a61e044d3/sample_submissions/pi-opus). The development configuration uses Gemini 4 Hydrogen through the Gemini Developer API (`gemini/gemini-4-hydrogen`). A competition submission must declare the sponsored model instead (`google-cloud/gemini-4-hydrogen`).
 
 Wraps the open-source [Pi](https://github.com/badlogic/pi-mono) coding agent
-(`@earendil-works/pi-coding-agent`, pinned to `1.1.0`) on the Google-sponsored
-`google-cloud/claude-opus-5-5` model. `harness.py` and the TypeScript extension
-`task-tools.ts` bridge Pi to the serve protocol.
+(`@earendil-works/pi-coding-agent`, pinned to `1.1.0`). `harness.py` and the
+TypeScript extension `task-tools.ts` bridge Pi to the serve protocol.
 
 ## How it works
 
@@ -46,16 +45,14 @@ To change the model, set `model_api` in `submission.yaml` to any model in
 Pi's native `anthropic` provider, and Gemini models (`google-cloud/gemini-*`, or
 `gemini/*` in a local run) use Pi's native `google` provider, inheriting context
 limits, thinking support, and vision support from Pi's built-in catalog. Any
-model not in Pi 1.1.0's catalog, including OpenAI-compatible models, the
-Gemini 4 models, and `google-cloud/gemini-helium`, falls back to
-`UNKNOWN_MODEL` in `harness.py` (128k context, 16k max output tokens,
-text-only). Update those limits to match your model. For the Gemini 4 models and
-`google-cloud/gemini-helium`, use 1,048,576 context and 65,536 max output
-tokens, and leave `reasoning` unset. Pi 1.1.0 sends a token budget when
-`reasoning` is `true`, and those models reject that budget with `400`. When
-`reasoning` stays unset, the model proxy applies the model's default thinking
-level, including `XHIGH` for Gemini 4 Neon, Gemini 4 Hydrogen, and Gemini
-Helium.
+model not in Pi 1.1.0's catalog falls back to `UNKNOWN_MODEL` in `harness.py`
+(128k context, 16k max output tokens, text-only). Hydrogen has an explicit
+configuration with a 1,048,576-token context, 65,536-token maximum output, and
+text and image input support. Its `reasoning` field is omitted because Pi 1.1.0
+sends a legacy token budget when `reasoning` is true, which Gemini 4 rejects.
+For other Gemini 4 models and Gemini Helium, use the appropriate model limits
+and omit that field as well. The local API key is supplied through the
+`GEMINI_API_KEY` environment variable by Daytona's project secret.
 
 ## Notes
 
