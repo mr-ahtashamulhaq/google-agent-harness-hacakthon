@@ -1,0 +1,12 @@
+# Project story
+
+## 2026-12-22 — Project kickoff
+
+- Goal: build a competitive agent harness for Google's Physical-Engineering's Last Exam (PLE).
+- Reviewed the benchmark, submission protocol, and published baselines. Hard engineering constraints and incomplete deliverables are major sources of failure.
+- Identified constraint verification and targeted error correction as promising directions to investigate. No harness experiments have run yet.
+- Found a public participant project, PE-VeriFlow, using staged verification. Its competitive score remains unverified; further participant research is pending.
+- Selected Gemini 4 Hydrogen as an initial free-tier development candidate. Model access and quota still need verification.
+- The laptop can support development and smaller tests. Full dev-set evaluation requires more Docker memory than the laptop has, so cloud compute is under consideration.
+- Agreed to start with a small set of tasks, establish a baseline, improve it, and expand coverage only after achieving good results on the current set.
+- Initialized the project documentation in the existing GitHub repository.
