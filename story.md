@@ -44,3 +44,9 @@
 - Ran the official `eval/run.py` with one explicitly synthetic Harbor checks task in a temporary worktree. The first trial completed with no infrastructure errors but scored zero because the synthetic verifier read the wrong artifact path; Harbor restores artifacts to their original paths. Corrected the fixture, reran, and received reward 1.0, status `ok`, complete evaluation, and a captured `HELLO` artifact. This is an infrastructure compatibility result, not a real PLE benchmark score.
 - Confirmed Daytona is viable for development and checks-task evaluation. Actual gated PLE tasks, large rubric-world images, and model/judge API connectivity are still untested. No Gemini credits were used.
 - Deleted the temporary sandbox and imported image after roughly nine minutes of use; verified no sandboxes are running. The reported remaining free-credit balance was $99.83.
+
+## Step 1 — Local Pi baseline
+
+- Vendored the official Google PLE Pi starter at pinned commit `40357c967e22240509792623c54ffd4a61e044d3` into the repository root, preserving its Apache 2.0 license, harness code, submission manifest and dependency lockfiles. Included upstream LF checkout settings and documented provenance in the README.
+- Confirmed the upstream file hashes before the README documentation adjustment, Python syntax, and the pinned Pi 1.1.0 package-lock version. The original model declaration remains in place for the upcoming Hydrogen configuration step.
+- Local work is limited to source development and lightweight validation. Cloud dependencies, PLE task data, real model configuration and baseline runs are later steps; no Daytona sandbox or model call was used for this milestone.
