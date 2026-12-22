@@ -18,3 +18,11 @@
 - Compared Pi, Hermes, OpenCode, and DeepSeek Harness against Google's published PLE results. With Gemini 4 Hydrogen, Pi and Hermes both score 50.2% on the public dev set, at estimated costs of $3.82 and $7.56 per task respectively.
 - Hermes leads on hidden tasks with Gemini 4 Hydrogen (43.7%) and Gemini 4 Neon (52.5%). Pi provides a lower-cost starting point and an official PLE adapter.
 - Recommended using the pinned Pi adapter as the initial baseline, then testing engineering-specific verification and context improvements. Google's `custom-openai` and `plan-verify` samples provide reference implementations for orchestration. No comparisons have been run locally yet.
+
+## Research and experiment plan
+
+- Reviewed Google's research paper, blog, task manifest, scoring rules, Pi adapter source, Pi documentation and long-running agent engineering research.
+- Identified the primary research opportunity as preventing hard-constraint failures through source-grounded requirements and independent engineering checks, while preserving valid deliverables and optimizing feasible designs.
+- Audited Pi's existing agent loop, tools, retries, context management and adapter boundaries. Planned extensions around the existing runtime instead of replacing it.
+- Created `PLAN.md` with source-linked findings, proposed architecture, prioritized ablations and incremental task groups. First real evaluation will use two programmatically graded tasks after runtime and data/model access are confirmed.
+- Flagged the gated dataset's training-use restriction and free Gemini API data-use terms as an unresolved development prerequisite. Official task runs have not started.
